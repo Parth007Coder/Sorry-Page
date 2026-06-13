@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You ❤️</title>
+<link rel="stylesheet" href="Anime.css">
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+    <!-- Letter -->
+    <div class="letter" id="letter">
+        <div class="envelope">💌</div>
+        <h2>You have received a letter</h2>
+        <p>From someone who has been thinking about you.</p>
+        <button onclick="openLetter()">Open Letter</button>
+    </div>
+
+    <!-- Apology -->
+    <div class="message hidden" id="message">
+        <h1>I'm Sorry ❤️</h1>
+
+        <p>
+            I know things have been a little weird lately.
+            Maybe I said something wrong, maybe I made things awkward,
+            or maybe I simply didn't handle things the way I should have.
+        </p>
+
+        <p>
+            Whatever happened, I just wanted to say that I'm genuinely sorry.
+            Not because I have to, but because I care.
+        </p>
+
+        <p>
+            You are someone I appreciate more than I probably say,
+            and I never wanted to hurt or upset you.
+        </p>
+
+        <button onclick="showFinal()">Continue ➜</button>
+    </div>
+
+    <!-- Final Page -->
+    <div class="final hidden" id="final">
+        <h1>🌸 One More Thing 🌸</h1>
+
+        <p>
+            I know a website can't magically fix everything.
+            But if there's one thing I'd like you to remember,
+            it's that you matter to me.
+        </p>
+
+        <p>
+            So whenever you're ready...
+            maybe we can leave this behind and make some new memories.
+        </p>
+
+        <h2>✨ Let's Start Over? ✨</h2>
+
+        <button onclick="forgive()">Click Here</button>
+
+        <div id="response"></div>
+    </div>
+
+</div>
+
+<script>
+function openLetter(){
+    document.getElementById("letter").classList.add("hidden");
+    document.getElementById("message").classList.remove("hidden");
+}
+
+function showFinal(){
+    document.getElementById("message").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+}
+
+function forgive(){
+    document.getElementById("response").innerHTML =
+    "<h2 style='margin-top:20px;color:#ff4d6d;'>❤️ Thank You For Reading ❤️</h2>";
+}
+
+function createHeart(){
+    const heart=document.createElement("span");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*4+4)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
+
